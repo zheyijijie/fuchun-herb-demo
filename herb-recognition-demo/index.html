@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>本草识别 | 富春江五村数智文旅节</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">东梓关康养分会场</p>
+        <h1>本草识别</h1>
+      </div>
+      <span class="badge">3D网页体验</span>
+    </header>
+
+    <section class="intro">
+      <p>游客扫码进入网页，打开摄像头，对准草药实物或本草任务卡，即可查看草药名称、康养科普、节庆任务和绿色积分。</p>
+    </section>
+
+    <section class="scene" aria-label="本草识别演示">
+      <div class="card3d" id="card3d">
+        <div class="leaf-shape"></div>
+        <strong id="cardName">本草图鉴</strong>
+        <span>Fuchun Herb Atlas</span>
+      </div>
+    </section>
+
+    <section class="camera-panel">
+      <video id="camera" autoplay playsinline muted></video>
+      <canvas id="snapshot" hidden></canvas>
+      <div class="scan-frame" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="status" id="status">点击下方按钮打开摄像头</div>
+    </section>
+
+    <section class="controls" aria-label="操作区">
+      <button id="openCamera" type="button">打开摄像头</button>
+      <button id="identify" type="button" disabled>识别草药</button>
+    </section>
+
+    <section class="result" id="result" hidden>
+      <div class="result-head">
+        <span class="tag">识别结果</span>
+        <strong id="herbName">艾草</strong>
+      </div>
+      <p id="herbDesc">温经散寒，常用于香囊、艾灸与节令康养体验。</p>
+      <div class="meta">
+        <span id="task">节庆任务：制作本草香囊</span>
+        <span id="points">+20 绿色积分</span>
+      </div>
+    </section>
+
+    <section class="explain">
+      <h2>落地说明</h2>
+      <p>本页面可作为东梓关“本草古建康养体验日”的数智互动入口。当前版本用于方案演示，后续可接入图像识别模型，实现真实草药分类。</p>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
